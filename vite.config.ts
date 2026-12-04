@@ -4,6 +4,7 @@ import { fileURLToPath, URL } from 'node:url';
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  base: '/Lm_Bar_Lanchonete/',
   plugins: [react()],
   resolve: {
     alias: {

@@ -5,8 +5,8 @@ import CategoryNav from '@/components/CategoryNav';
 import MenuSection from '@/components/MenuSection';
 import DishCard from '@/components/DishCard';
 import DrinkList from '@/components/DrinkList';
+import type { CategoryId, Dish, DrinkItem } from '@/data/menu';
 import restaurant, { categories, heroImage } from '@/data/menu';
-import type { CategoryId } from '@/data/menu';
 
 function App() {
   const [activeCategory, setActiveCategory] = useState<CategoryId | null>(null);
@@ -44,7 +44,7 @@ function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#FFF9ED] font-body text-[#181818]">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#FFF9ED] font-body text-[#181818]">
       <SiteHeader name={restaurant.name} slogan={restaurant.slogan} heroImage={heroImage} />
 
       <CategoryNav
@@ -53,7 +53,7 @@ function App() {
         onSelect={handleSelect}
       />
 
-      <main className="mx-auto flex max-w-6xl flex-col gap-14 px-4 py-10 md:gap-20 md:py-16">
+      <main className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 py-8 md:gap-16 md:py-14">
         {categories.map((category, categoryIndex) => (
           <MenuSection
             key={category.id}
@@ -65,25 +65,22 @@ function App() {
             {category.type === 'dishes' ? (
               category.id === 'especial-da-casa' ? (
                 <div className="mx-auto max-w-4xl">
-                  <DishCard
-                    dish={(category.items as import('@/data/menu').Dish[])[0]}
-                    featured
-                  />
+                  <DishCard dish={(category.items as Dish[])[0]} featured eager />
                 </div>
               ) : (
-                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                  {(category.items as import('@/data/menu').Dish[]).map((dish, index) => (
+                <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+                  {(category.items as Dish[]).map((dish, index) => (
                     <DishCard
                       key={dish.id}
                       dish={dish}
-                      priority={categoryIndex === 0 && index < 2}
+                      eager={categoryIndex === 0 && index < 2}
                     />
                   ))}
                 </div>
               )
             ) : (
               <div className="mx-auto max-w-3xl">
-                <DrinkList items={category.items as import('@/data/menu').DrinkItem[]} />
+                <DrinkList items={category.items as DrinkItem[]} />
               </div>
             )}
           </MenuSection>

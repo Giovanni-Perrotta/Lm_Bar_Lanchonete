@@ -92,7 +92,7 @@ const pratosTradicionais: Dish[] = [
   {
     id: 'figado',
     name: 'Fígado',
-    description: 'Fígado bovino na chapa com cebola dourada.',
+    description: 'Servido com arroz, feijão e acompanhamentos da casa.',
     price: 25,
     image:
       'https://images.pexels.com/photos/28902895/pexels-photo-28902895.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
@@ -121,16 +121,6 @@ const especialDaCasa: Dish[] = [
 ];
 
 const especiaisDaSemana: Dish[] = [
-  {
-    id: 'galinha-caipira',
-    name: 'Galinha Caipira com Pirão',
-    description: 'Galinha caipira ao molho especial da casa, com pirão.',
-    price: 25,
-    badge: 'Segunda-feira',
-    days: 'Disponível toda segunda-feira',
-    image:
-      'https://images.pexels.com/photos/35156472/pexels-photo-35156472.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-  },
   {
     id: 'rabada',
     name: 'Rabada',
@@ -162,7 +152,7 @@ const cervejas: DrinkItem[] = [
 const refrigerantes: DrinkItem[] = [
   { id: 'coca-zero', name: 'Coca-Cola Zero', detail: 'Lata', price: 4 },
   { id: 'coca-lata', name: 'Coca-Cola', detail: 'Lata', price: 4 },
-  { id: 'coca-ks', name: 'Coca-Cola KS', detail: 'Lata', price: 4 },
+  { id: 'coca-ks', name: 'Coca-Cola KS', detail: 'Garrafa de vidro', price: 4 },
   { id: 'coca-600', name: 'Coca-Cola', detail: '600 ml', price: 6 },
   { id: 'coca-2l', name: 'Coca-Cola', detail: '2 litros', price: 4 },
   { id: 'guarana', name: 'Guaraná', detail: 'Lata', price: 4 },
@@ -202,7 +192,7 @@ export const categories: MenuCategory[] = [
     type: 'dishes',
     sectionTitle: 'Especiais da Semana',
     description: 'Sabores que aparecem em dias certos da semana. Fique de olho!',
-    image: especiaisDaSemana[1].image,
+    image: especiaisDaSemana[0].image,
     items: especiaisDaSemana,
   },
   {

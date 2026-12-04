@@ -1,3 +1,5 @@
+import FoodImage from '@/components/FoodImage';
+
 interface MenuSectionProps {
   id: string;
   title: string;
@@ -8,25 +10,22 @@ interface MenuSectionProps {
 
 function MenuSection({ id, title, description, image, children }: MenuSectionProps) {
   return (
-    <section id={id} className="scroll-mt-20 md:scroll-mt-24">
-      <div className="relative mb-8 overflow-hidden rounded-3xl">
-        <img
+    <section id={id} className="scroll-mt-16 md:scroll-mt-20">
+      <div className="relative mb-4 overflow-hidden rounded-2xl md:mb-6">
+        <FoodImage
           src={image}
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          decoding="async"
+          alt={`Foto ilustrativa da seção ${title}`}
           className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#181818]/90 via-[#181818]/70 to-[#181818]/30" />
-        <div className="relative flex flex-col gap-1 p-6 md:p-10">
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#FACC15]">
+        <div className="absolute inset-0 bg-gradient-to-r from-[#181818]/95 via-[#181818]/80 to-[#181818]/40" />
+        <div className="relative flex flex-col gap-0.5 p-4 md:gap-1 md:p-8">
+          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#FACC15] md:text-xs">
             Cardápio LM
           </span>
-          <h2 className="font-display text-2xl font-bold leading-tight text-[#FFF9ED] md:text-4xl">
+          <h2 className="font-display text-xl font-bold leading-tight text-[#FFF9ED] md:text-3xl">
             {title}
           </h2>
-          <p className="max-w-xl text-sm leading-relaxed text-[#FFF9ED]/80 md:text-base">
+          <p className="text-xs leading-snug text-[#FFF9ED]/75 md:text-sm md:leading-relaxed">
             {description}
           </p>
         </div>
